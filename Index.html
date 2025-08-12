@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toroidal Universe Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- The 3D canvas will be mounted here -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-container" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+        <header class="absolute top-0 left-0 right-0 p-4 sm:p-6 flex justify-between items-center z-10 text-white">
+            <div class="flex items-center gap-3 pointer-events-auto">
+                <div id="logo-container"></div>
+                <h1 class="text-lg font-medium">Toroidal Universe Explorer</h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-6 text-sm pointer-events-auto">
+                <a href="#" id="nav-link-vis" class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity"></a>
+                <a href="The Toroidal Universe Hypothesis.pdf" target="_blank" rel="noopener noreferrer" id="nav-link-research" class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity"></a>
+            </nav>
+        </header>
+
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 pointer-events-auto">
+            <div class="p-3 bg-black/50 text-white backdrop-blur-sm border border-white/10 rounded-lg flex flex-col sm:flex-row items-center gap-4">
+                <!-- Flow Speed Section -->
+                <div class="flex items-center gap-2">
+                    <label for="flow-speed-slider" class="text-sm font-medium whitespace-nowrap">Flow Speed</label>
+                    <input id="flow-speed-slider" type="range" min="0" max="5" step="0.01" value="1.0" class="w-24 h-1 bg-white/10 rounded-full appearance-none cursor-pointer" />
+                    <div class="bg-black/20 px-2 py-1 rounded w-16 text-center">
+                        <span id="flow-speed-value" class="font-mono text-sm">1.00</span>
+                    </div>
+                </div>
+
+                <!-- Buttons Section -->
+                <div class="flex items-center gap-2">
+                    <button id="pause-button" class="px-3 py-2 text-sm bg-white/10 hover:bg-white/20 rounded-md transition-colors flex items-center justify-center gap-2"></button>
+                    <button id="reset-button" class="px-3 py-2 text-sm bg-white/10 hover:bg-white/20 rounded-md transition-colors"></button>
+                    <button id="autonav-button" class="px-3 py-2 text-sm bg-white/10 hover:bg-white/20 rounded-md transition-colors flex items-center justify-center gap-2"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Three.js and the main script -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
